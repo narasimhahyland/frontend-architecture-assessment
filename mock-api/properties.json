@@ -1,0 +1,64 @@
+{
+  "properties": [
+    {
+      "id": "p-1001",
+      "name": "Skyline Towers",
+      "city": "Austin",
+      "state": "TX",
+      "units": 248,
+      "occupancy": 0.94,
+      "yearBuilt": 2015,
+      "notes": "Mixed-use, Class A"
+    },
+    {
+      "id": "p-1002",
+      "name": "Cedar Park Residences",
+      "city": "Cedar Park",
+      "state": "TX",
+      "units": 132,
+      "occupancy": 0.88,
+      "yearBuilt": 2008,
+      "notes": "Garden-style"
+    },
+    {
+      "id": "p-1003",
+      "name": "Lakeview Apartments",
+      "city": "Seattle",
+      "state": "WA",
+      "units": 410,
+      "occupancy": 0.97,
+      "yearBuilt": 2019,
+      "notes": "LEED Gold"
+    },
+    {
+      "id": "p-1004",
+      "name": "Old Town Lofts",
+      "city": "Chicago",
+      "state": "IL",
+      "units": 86,
+      "occupancy": 0.72,
+      "yearBuilt": 1998,
+      "notes": "Historic conversion"
+    },
+    {
+      "id": "p-1005",
+      "name": "Bay Bridge Studios",
+      "city": "Oakland",
+      "state": "CA",
+      "units": 312,
+      "occupancy": 1.02,
+      "yearBuilt": 2021,
+      "notes": "DATA QUALITY: occupancy > 1.0, should fail validation"
+    }
+  ],
+  "units": {
+    "p-1001": [
+      { "id": "u-1", "number": "101", "bedrooms": 1, "rent": 1850, "leaseStart": "2025-01-01", "leaseEnd": "2025-12-31" },
+      { "id": "u-2", "number": "102", "bedrooms": 2, "rent": 2400, "leaseStart": "2024-06-15", "leaseEnd": "2025-06-14" },
+      { "id": "u-3", "number": "103", "bedrooms": 0, "rent": 0,    "leaseStart": "2025-03-01", "leaseEnd": "2026-02-28" }
+    ],
+    "p-1005": [
+      { "id": "u-10", "number": "A1", "bedrooms": 1, "rent": 2200, "leaseStart": "2025-09-01", "leaseEnd": "2025-08-31" }
+    ]
+  }
+}
