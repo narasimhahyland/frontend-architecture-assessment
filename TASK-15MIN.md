@@ -1,38 +1,64 @@
-# 15-Minute Refactor Task
+# 15-Minute Angular 17 Coding Task
 
-> **Time-box: 15 minutes.** Quality of refactor > number of features.
-> You may pair-program out loud — we want to hear your reasoning.
+> **Time-box: 15 minutes.**
+> Write real, runnable Angular 17 code in this repo. Talk through your choices as you go.
 
-## The situation
+## What to build
 
-A junior developer on your team committed `src/app/legacy/bad-property-list.component.ts`. It "works" but it is the kind of component that, copy-pasted 20 times across the codebase, will sink the project.
+A single page at the route **`/properties`** that:
 
-Your job is to **refactor it** so it is the code you'd want every other engineer on the team to copy.
+1. Loads the list from `mock-api/properties.json` (use `HttpClient` against the asset).
+2. Shows each property as: **name, city, state, units, occupancy %**.
+3. Has a **search box** that filters the list by `name` or `city`.
+4. Handles **loading** and **error** states (a simple text message is fine).
 
-## What you must do (in 15 min)
+## Angular 17 conventions we expect
 
-1. **Identify the smells** out loud as you read the file (we are listening).
-2. **Refactor** the component into a clean structure. You decide the layering — typical good answers include:
-   - A `PropertyService` (or signal-store / facade) that owns data fetching.
-   - A smart container component + a dumb presentational component.
-   - Strict typing — no `any`.
-   - Proper change detection, subscription, and error / loading states.
-3. **Briefly say** what tests you would add (you don't have to write them).
+- **Standalone component** (no `NgModule`).
+- **Signals** for state (`signal()`, `computed()`).
+- **New control flow** — `@for`, `@if`, `@empty`.
+- **`ChangeDetectionStrategy.OnPush`**.
+- **`inject()`** instead of constructor injection.
+- **Typed model** — define a `Property` interface, no `any`.
 
-## What you do NOT need to do
+## Where to put your code
 
-- Add styling, animations, or new features.
-- Wire a real backend — the mock JSON in `mock-api/properties.json` is fine.
-- Achieve a passing `npm test` — pseudocode is acceptable if time runs out.
+```
+src/app/features/properties/
+├── property.model.ts
+├── property.service.ts
+└── property-list.component.ts
+```
 
-## How we score (10 points)
+Wire the route in `src/app/app.routes.ts` with `loadComponent`.
 
-| Smell-spotting (verbal) | 3 |
-| Separation of concerns (smart/dumb, service) | 3 |
-| TypeScript hygiene & reactive patterns | 2 |
-| Loading / error / empty UX states | 1 |
-| Communication of trade-offs | 1 |
+## How to run
 
-## Tip
+```bash
+npm install
+npm start    # http://localhost:4200/properties
+```
 
-If you are running out of time, **say what you would do next** rather than rushing bad code in. We hire architects for judgement, not typing speed.
+The mock JSON is already served from `public/mock-api/properties.json`, so call:
+
+```ts
+this.http.get<{ properties: Property[] }>('/mock-api/properties.json')
+```
+
+## What we score (10 points)
+
+| Standalone + signals + new control flow used correctly | 3 |
+| Typed `Property` model, no `any` | 2 |
+| Service owns HTTP (no `HttpClient` in component) | 2 |
+| `OnPush` + clean reactive search (computed signal) | 2 |
+| Loading / error / empty UX | 1 |
+
+## We do NOT score
+
+- Styling or visual polish.
+- Tests (mention what you'd test verbally).
+- Routing beyond the one `/properties` route.
+
+## If you finish early
+
+Tell us how you'd extend this to support paging, sorting, and a detail page — no need to code it.
